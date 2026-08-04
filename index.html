@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intch × RF Nautix — Growth Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#13161b;
+  --ink-soft:#3b414c;
+  --muted:#6b7280;
+  --faint:#9aa2ad;
+  --canvas:#eef0f2;
+  --paper:#ffffff;
+  --lime:#c6f24a;
+  --lime-deep:#4d6b00;
+  --lime-soft:#eef9cf;
+  --dark:#13161b;
+  --line:#e4e7ea;
+  --line-soft:#edeff2;
+  --rc:26px;
+  --shadow:0 14px 44px -22px rgba(19,22,27,.26);
+  --font-d:'Space Grotesk',sans-serif;
+  --font-b:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font-b);color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased;overflow:hidden}
+.deck{position:relative;height:100vh;width:100vw;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;
+  padding:clamp(2.6rem,5.5vh,4.2rem) clamp(2.6rem,6vw,6rem) clamp(5rem,9vh,6.5rem);
+  overflow-y:auto;animation:fade .45s ease}
+.slide.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--ink);
+  background:var(--lime);padding:6px 14px;border-radius:999px;margin-bottom:1.2rem}
+.kicker.gold{background:var(--ink);color:#fff}
+.kicker .dim{opacity:.6;font-weight:600}
+h1.display{font-family:var(--font-d);font-weight:600;line-height:1.16;letter-spacing:-.02em;font-size:clamp(2rem,3.8vw,3.3rem);max-width:22ch}
+h2.display{font-family:var(--font-d);font-weight:600;line-height:1.32;letter-spacing:-.02em;font-size:clamp(1.7rem,3vw,2.5rem);max-width:26ch}
+h2.display.wide{max-width:none;font-size:clamp(1.45rem,2.4vw,2.15rem);line-height:1.3}
+.accent-green,.accent-gold{background:var(--lime);color:var(--ink);padding:.04em .3em;border-radius:.32em;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rule{width:60px;height:5px;background:var(--lime);margin:1.3rem 0 0;border-radius:3px}
+.lead{font-size:clamp(15px,1.2vw,18px);color:var(--muted);line-height:1.55;max-width:66ch;margin-top:1.3rem}
+.lead strong{color:var(--ink);font-weight:700}
+
+.footline{display:flex;align-items:center;gap:1rem;font-size:14.5px;color:var(--ink);margin-top:2.2rem}
+.footline .bar{width:5px;height:22px;background:var(--lime);border-radius:3px;flex:none}
+.footline .accent-green,.footline .accent-gold{font-weight:700;padding:.04em .28em}
+
+.nav{position:fixed;left:50%;bottom:clamp(1.4rem,3vh,2rem);transform:translateX(-50%);z-index:50;
+  display:flex;align-items:center;gap:1rem;background:var(--ink);padding:8px 10px;border-radius:999px;box-shadow:var(--shadow)}
+.nav button{width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#fff;
+  font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.16s}
+.nav button:hover{background:var(--lime);color:var(--ink)}
+.nav button:disabled{opacity:.3;cursor:default;background:rgba(255,255,255,.1);color:#fff}
+.nav .count{font-family:var(--font-d);font-size:15px;color:#fff;min-width:48px;text-align:center;font-weight:500}
+.dots{position:fixed;top:clamp(1.7rem,3.5vh,2.3rem);left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:8px}
+.dots span{width:8px;height:8px;border-radius:50%;background:#c9cdd2;transition:.2s}
+.dots span.on{background:var(--ink);width:22px;border-radius:5px}
+.brandmark{position:fixed;top:clamp(1.6rem,3.5vh,2.2rem);left:clamp(2.6rem,6vw,6rem);z-index:40;font-size:13.5px;font-weight:700;color:var(--ink)}
+.brandmark span{color:var(--faint);font-weight:600}
+.conf{position:fixed;top:clamp(1.6rem,3.5vh,2.2rem);right:clamp(2.6rem,6vw,6rem);z-index:40;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+.cover{justify-content:center}
+.cover .eyebrow{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;color:var(--ink);background:var(--lime);padding:7px 16px;border-radius:999px;margin-bottom:1.8rem}
+.cover h1{font-family:var(--font-d);font-weight:700;font-size:clamp(2.6rem,6vw,5rem);line-height:1.22;letter-spacing:-.03em;max-width:20ch}
+.cover .sub{font-size:clamp(16px,1.35vw,20px);color:var(--muted);margin-top:1.9rem;max-width:58ch;line-height:1.55}
+.cover .meta{margin-top:2.8rem;display:flex;gap:1rem;flex-wrap:wrap}
+.cover .meta > div{background:var(--paper);border-radius:20px;padding:1.1rem 1.5rem;box-shadow:var(--shadow);min-width:150px}
+.cover .meta .n{font-family:var(--font-d);font-size:2.4rem;font-weight:700;color:var(--ink);line-height:1}
+.cover .meta .l{font-size:13px;color:var(--muted);margin-top:.45rem;line-height:1.35}
+
+.prio-list{display:flex;flex-direction:column;gap:1.1rem;margin-top:2.2rem}
+.prio{display:grid;grid-template-columns:70px 1fr 1fr;gap:1.6rem;align-items:center;background:var(--paper);
+  border-radius:var(--rc);padding:1.4rem 1.8rem;box-shadow:var(--shadow)}
+.prio .num{font-family:var(--font-d);font-size:1.5rem;font-weight:700;color:var(--ink);width:52px;height:52px;
+  background:var(--lime);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.prio .t{font-size:18px;font-weight:700;color:var(--ink)}
+.prio .d{font-size:14px;color:var(--muted);margin-top:.4rem;line-height:1.45}
+.prio .need{border-left:1px solid var(--line);padding-left:1.6rem}
+.prio .need .lbl{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.prio .need .who{font-size:15px;color:var(--ink);margin-top:.45rem;line-height:1.4;font-weight:600}
+
+.cards{display:grid;gap:1.3rem;margin-top:2rem;margin-bottom:.6rem}
+.cards.two{grid-template-columns:1fr 1fr}
+.cards.three{grid-template-columns:1fr 1fr 1fr}
+.cards.four{grid-template-columns:1fr 1fr}
+.card{background:var(--paper);border-radius:var(--rc);padding:1.7rem 1.7rem 1.8rem;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card h3{font-family:var(--font-d);font-size:18px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:.9rem 0 1rem}
+.tag{font-size:11.5px;font-weight:600;color:var(--ink-soft);background:var(--canvas);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.card p.body{font-size:14px;color:var(--muted);line-height:1.55}
+.card p.body b{color:var(--ink);font-weight:700}
+.brief{margin-top:1.2rem;background:var(--lime-soft);border-radius:16px;padding:.95rem 1.1rem}
+.brief .lbl{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lime-deep)}
+.brief p{font-size:13.5px;color:var(--ink);margin-top:.45rem;line-height:1.45;font-weight:500}
+.alsomatched{font-size:13.5px;color:var(--muted);margin-top:1.2rem}
+.alsomatched b{color:var(--ink);font-weight:700}
+.verdict{font-family:var(--font-d);font-size:16px;font-weight:600;color:var(--ink);line-height:1.42;margin:.95rem 0 0}
+.proof{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line-soft)}
+.proof b{color:var(--ink-soft);font-weight:600}
+.proof .plbl{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:.4rem}
+.slide-head{flex:none}
+
+.cmp-grid{display:grid;grid-template-columns:130px 1.15fr 1fr 1fr 1fr;margin-top:1.4rem;background:var(--paper);border-radius:var(--rc);max-height:58vh;overflow-y:auto;box-shadow:var(--shadow)}
+.cmp-grid > div{padding:13px 16px;border-top:1px solid var(--line-soft);font-size:12.5px;line-height:1.45;color:var(--muted)}
+.cmp-grid .hd{position:sticky;top:0;z-index:2;background:var(--paper);border-top:none;font-family:var(--font-d);font-weight:600;font-size:13px;color:var(--ink);padding-top:18px;padding-bottom:16px}
+.cmp-grid .hd small{display:block;font-family:var(--font-b);font-weight:500;color:var(--faint);font-size:11px;margin-top:3px}
+.cmp-grid .rl{font-weight:700;color:var(--ink)}
+.cmp-grid .ic{background:var(--lime-soft);color:var(--ink);font-weight:600}
+.cmp-grid .hd.ic{background:var(--lime)}
+.cmp-note{margin-top:1.2rem}
+
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:2.1rem}
+.pcard{background:var(--paper);border-radius:var(--rc);padding:2rem 1.9rem;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative}
+.pcard.feat{background:var(--ink);color:#fff}
+.pbadge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--lime);color:var(--ink);font-size:11.5px;font-weight:700;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.pcard .pt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pcard.feat .pt{color:var(--lime)}
+.pcard .pp{display:flex;align-items:baseline;gap:.4rem;margin:.8rem 0 .4rem}
+.pcard .pp .a{font-family:var(--font-d);font-size:3rem;font-weight:700;line-height:1;color:var(--ink)}
+.pcard.feat .pp .a{color:#fff}
+.pcard .pp .u{font-size:14px;color:var(--muted)}
+.pcard.feat .pp .u{color:#aeb4bd}
+.pcard .pd{font-size:13.5px;color:var(--muted);line-height:1.5;margin-bottom:1.2rem}
+.pcard.feat .pd{color:#c3c8d0}
+.pbtn{margin-top:1.5rem;text-align:center;font-size:14.5px;font-weight:700;padding:14px;border-radius:999px;cursor:pointer}
+.pbtn.ghost{border:1.5px solid var(--line);color:var(--ink);background:var(--paper)}
+.pbtn.solid{background:var(--lime);color:var(--ink)}
+
+.inc-list{display:flex;flex-direction:column;gap:.75rem;margin-top:.2rem}
+.inc-list li{list-style:none;display:flex;gap:.65rem;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.pcard.feat .inc-list li{color:#e7eaee}
+.inc-list li .ck{color:var(--lime-deep);font-weight:800;flex:none}
+.pcard.feat .inc-list li .ck{color:var(--lime)}
+.inc-list li.gift .ck{color:var(--lime-deep)}
+
+.bignum-wrap{display:flex;flex-direction:column;align-items:flex-start;margin-top:.4rem}
+.bignum{font-family:var(--font-d);font-size:clamp(3.6rem,8.5vw,6.5rem);font-weight:700;line-height:.95;letter-spacing:-.03em;color:var(--ink)}
+.bignum-lbl{font-size:15.5px;color:var(--muted);margin-top:.9rem;max-width:40ch;line-height:1.5}
+.wow-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.8rem;margin-top:1.8rem;align-items:center}
+.teaser{margin-top:1.8rem;font-size:15.5px;color:var(--ink);font-weight:700;line-height:1.5}
+.wow-calc{background:var(--dark);border-radius:var(--rc);padding:1.8rem 1.9rem;color:#eef1f4;box-shadow:var(--shadow)}
+.cap{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.1rem;margin-top:1.1rem}
+.field{display:flex;flex-direction:column;gap:.45rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;color:#aab2bc;font-weight:500}
+.seg{display:flex;gap:7px}
+.seg button{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#dfe4ea;
+  font-size:12.5px;padding:9px 4px;border-radius:10px;cursor:pointer;font-family:inherit;transition:.15s}
+.seg button.on{background:var(--lime);border-color:var(--lime);color:var(--ink);font-weight:700}
+.field input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;
+  color:#fff;font-size:15px;padding:10px 13px;font-family:inherit;width:100%}
+.field input:focus{outline:none;border-color:var(--lime)}
+.results{margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.14)}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:.6rem 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.row .k{color:#aab2bc}
+.row .k small{display:block;color:#7b8794;font-size:11px}
+.row .v{font-weight:700;color:#fff;font-family:var(--font-d)}
+.disc{font-size:11.5px;color:#828d9a;margin-top:1rem;line-height:1.45}
+
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.4rem}
+.step{background:var(--paper);border-radius:var(--rc);padding:1.6rem 1.5rem;box-shadow:var(--shadow)}
+.step .sn{font-family:var(--font-d);font-size:1.2rem;font-weight:700;color:var(--ink);width:44px;height:44px;background:var(--lime);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.step .when{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--lime-deep);margin:.9rem 0 .5rem}
+.step .st{font-family:var(--font-d);font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.25}
+.step .sd{font-size:13px;color:var(--muted);margin-top:.55rem;line-height:1.5}
+.cta{margin-top:2.1rem;display:inline-flex;align-items:center;gap:.7rem;background:var(--lime);color:var(--ink);
+  font-size:15.5px;font-weight:700;padding:15px 28px;border-radius:999px;align-self:flex-start}
+.cta .arw{background:var(--ink);color:var(--lime);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.slide.center{justify-content:center}
+.timeline.t3{grid-template-columns:repeat(3,1fr)}
+.pbtn{transition:.15s}
+.pbtn:hover{transform:translateY(-1px);opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.6rem;width:100%}
+.stat{background:var(--paper);border-radius:var(--rc);padding:2.2rem 1.9rem;box-shadow:var(--shadow)}
+.stat.feat{background:var(--ink)}
+.stat .sv{font-family:var(--font-d);font-size:clamp(2.6rem,4.6vw,4rem);font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.stat.feat .sv{color:var(--lime)}
+.stat .sl{font-size:14px;color:var(--muted);margin-top:.9rem;line-height:1.45}
+.stat.feat .sl{color:#c3c8d0}
+.stats-note{margin-top:5.5rem;font-size:16px;font-weight:600;color:var(--ink);line-height:1.55;max-width:72ch}
+
+@media (max-width:900px){
+  .cmp-grid{grid-template-columns:110px repeat(4,1fr);font-size:11px}
+  .pricing,.wow-grid,.prio,.cards.two,.cards.three{grid-template-columns:1fr}
+  .prio .need{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:.9rem}
+  .timeline{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="brandmark">Intch <span>×</span> RF Nautix</div>
+<div class="conf">Confidential</div>
+<div class="dots" id="dots"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 COVER -->
+  <section class="slide active cover">
+    <h1>RF Nautix × Intch<br><span class="accent-gold">Candidates Research</span></h1>
+    <p class="sub">Growth plan prepared for the RF Nautix team.</p>
+  </section>
+
+  <!-- 2 PROBLEMS -->
+  <section class="slide">
+    <div class="slide-head">
+      <h2 class="display">You asked for four things — <span class="accent-green">here are the people for each</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="prio-list">
+      <div class="prio">
+        <div class="num">1</div>
+        <div><div class="t">Pitch deck &amp; financial model for the round</div><div class="d">Investor deck, model and valuation for the raise.</div></div>
+        <div class="need"><div class="lbl">Matched</div><div class="who">4 who've built investor decks, models and valuations — one for a seed that closed.</div></div>
+      </div>
+      <div class="prio">
+        <div class="num">2</div>
+        <div><div class="t">Investor outreach &amp; running the round</div><div class="d">Someone running the process, not just a list.</div></div>
+        <div class="need"><div class="lbl">Matched</div><div class="who">3 who've run rounds — one raised $17M from MENA sovereign funds.</div></div>
+      </div>
+      <div class="prio">
+        <div class="num">3</div>
+        <div><div class="t">Selling your advisory &amp; freight services</div><div class="d">A person who opens and closes the sales.</div></div>
+        <div class="need"><div class="lbl">Matched</div><div class="who">4 sellers of logistics &amp; supply-chain services — two Turkish, one in Istanbul.</div></div>
+      </div>
+      <div class="prio">
+        <div class="num">4</div>
+        <div><div class="t">Investors for the round</div><div class="d">Cheque-writers, opened to you directly.</div></div>
+        <div class="need"><div class="lbl">Matched</div><div class="who">3 investor-side: a fund managing partner, a venture partner, a fintech-fund partner.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 PRIORITY 1 -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="kicker">Priority 1 · <span class="dim">pitch deck &amp; financial model for the round</span></div>
+      <h2 class="display wide">The deck and the numbers <span class="accent-green">an investor tests first</span></h2>
+      <p class="lead">A raise for physical projects is judged on the model before the story. <strong>Four people who've written both:</strong></p>
+    </div>
+    <div class="cards four">
+      <div class="card">
+        <h3>Project finance lead · models &amp; investor materials</h3>
+        <div class="tags"><span class="tag">SEAREFICO Group</span><span class="tag">TTC Group</span></div>
+        <p class="verdict">Has raised money against physical projects — so your numbers arrive in the format a lender or investor already trusts.</p>
+        <div class="proof"><span class="plbl">Proof</span>At TTC Group <b>raised VND 1,200bn+ in project financing</b> for a large resort, structuring facilities with several commercial banks. Built the models — <b>DCF, cash-flow, IRR/NPV, scenario &amp; sensitivity</b>. At listed SEAREFICO <b>sourced and executed a $10M divestment</b> with a Japanese strategic investor.</div>
+      </div>
+      <div class="card">
+        <h3>Pitch deck, business plan &amp; valuation · seed</h3>
+        <div class="tags"><span class="tag">Infocresst</span><span class="tag">Xtendlabs</span><span class="tag">BlueRock</span></div>
+        <p class="verdict">One person delivers the whole package — deck, model and valuation — the way they already delivered it for a seed raise.</p>
+        <div class="proof"><span class="plbl">Proof</span>For Xtendlabs' <b>$1M seed</b> wrote the <b>business plan, financial model with valuation and investor deck</b>. At <b>BlueRock, a European real-estate investment boutique</b>, modelled deals for feasibility (debt/equity, ROI, payback). Fractional CFO at MiiCare meeting equity investors' reporting needs.</div>
+      </div>
+      <div class="card">
+        <h3>Investment cases &amp; portfolio models · Gulf</h3>
+        <div class="tags"><span class="tag">Deyaar Development</span><span class="tag">We Are Padel</span><span class="tag">Mocion</span></div>
+        <p class="verdict">Based in your corridor — and writes the investment case the way Gulf boards and developers read it.</p>
+        <div class="proof"><span class="plbl">Proof</span>At listed Dubai developer <b>Deyaar</b> led <b>financial planning, forecasting and portfolio modelling</b> for a mixed-use portfolio, and wrote <b>board-level reports and data-built investment cases</b>. Launched and ran We Are Padel Abu Dhabi; now co-founder &amp; CFO at Mocion.</div>
+      </div>
+      <div class="card">
+        <h3>Financial models for funding conversations · MENA</h3>
+        <div class="tags"><span class="tag">Banque Libano-Française</span><span class="tag">Boshies</span></div>
+        <p class="verdict">Sits in MENA, has raised seed money for a company of their own, and is used to private-banking conversations.</p>
+        <div class="proof"><span class="plbl">Proof</span>Independent advisor in Beirut — <b>builds and reviews models for planning, valuation and funding discussions</b> and runs business assessments. <b>Founded an apparel label, secured seed investment, led entry into Egypt.</b> Earlier in wealth advisory / private banking at Banque Libano-Française, Geneva.</div>
+      </div>
+    </div>
+    <div class="footline"><div class="bar"></div><div>One raised project financing against assets, one wrote a seed deck and model end-to-end — <span class="accent-green">two work inside your region.</span></div></div>
+  </section>
+
+  <!-- 4 PRIORITY 2 -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="kicker">Priority 2 · <span class="dim">investor outreach &amp; running the round</span></div>
+      <h2 class="display wide">Investors contacted, followed up and <span class="accent-green">brought to a term sheet</span></h2>
+      <p class="lead">OpenVC gives you a list. Someone still has to build the target set, write to investors, chase follow-ups and hold the process together. <strong>Three who've done that:</strong></p>
+    </div>
+    <div class="cards three">
+      <div class="card">
+        <h3>Ran a Series C from first meeting to term sheets</h3>
+        <div class="tags"><span class="tag">Kinnevik AB</span><span class="tag">Pelago</span></div>
+        <p class="verdict">Has run a round for a company and written cheques as an investor — so knows what kills a process from both sides.</p>
+        <div class="proof"><span class="plbl">Proof</span>At <b>Pelago led the Series C up-round end-to-end</b> — diligence, board materials, investor comms — and <b>secured 4 term sheets from tier-1 investors</b>. At listed fund <b>Kinnevik originated and managed 10+ investments</b>, cheques <b>£10m–£100m</b>, with a board seat.</div>
+      </div>
+      <div class="card">
+        <h3>Raised $17M from sovereign funds &amp; private investors · MENA</h3>
+        <div class="tags"><span class="tag">Endure Capital</span><span class="tag">Fakahany</span></div>
+        <p class="verdict">The money you want sits in the Gulf and North Africa — and this is someone who has already raised from it.</p>
+        <div class="proof"><span class="plbl">Proof</span>At <b>Endure Capital, Cairo, helped raise $17M+ from sovereign funds and HNWIs</b>. Created the region's first VC university programme, now <b>MENA's largest investor summit</b>. Joined grocery app Fakahany as investor then co-founder, growing it <b>8k → 100k/month</b>.</div>
+      </div>
+      <div class="card">
+        <h3>Raised $50M in equity and debt for their own company</h3>
+        <div class="tags"><span class="tag">Moonshot Brands (YC)</span><span class="tag">Kalorama Energy</span></div>
+        <p class="verdict">Knows how a founder gets equity and debt to the same table — which is how project money usually comes together.</p>
+        <div class="proof"><span class="plbl">Proof</span>Co-founded <b>Moonshot Brands (Y Combinator)</b> and <b>secured $50M+ combining equity and debt</b>, taking it <b>zero → $100M+ sales in three years</b> and running acquisitions. Now MD at Kalorama Energy, financing rooftop solar.</div>
+      </div>
+    </div>
+    <div class="footline"><div class="bar"></div><div>One ran a Series C, one raised from Gulf sovereign funds, <span class="accent-green">one raised $50M for their own business.</span></div></div>
+  </section>
+
+  <!-- 5 PRIORITY 3 -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="kicker">Stream 3 · <span class="dim">selling your advisory &amp; freight services</span></div>
+      <h2 class="display wide">Someone selling the advisory <span class="accent-gold">while you deliver it</span></h2>
+      <p class="lead">Your packages are priced and your corridors set. What's missing is a person who opens the conversations and closes them. <strong>Four who sell logistics services for a living:</strong></p>
+    </div>
+    <div class="cards four">
+      <div class="card">
+        <h3>Sells integrated logistics services</h3>
+        <div class="tags"><span class="tag">Truckslogic</span><span class="tag">Plastifar</span><span class="tag">Velas Hispaniola</span></div>
+        <p class="verdict">Sells what you sell — freight and logistics services — and brings the closed numbers to show for it.</p>
+        <div class="proof"><span class="plbl">Proof</span>At <b>Truckslogic</b> sells integrated logistics (customs, warehousing, execution); contract negotiation <b>added $8.5M annual volume</b>. As export director at <b>Plastifar led strategy across 12+ markets, +32% revenue</b>, distributor deals <b>$2.8M/yr</b>. At Velas Hispaniola <b>+25% supply-chain efficiency, −35% vendor delays</b>.</div>
+      </div>
+      <div class="card">
+        <h3>Regional sales lead · EMEA · Istanbul</h3>
+        <div class="tags"><span class="tag">🇹🇷 Istanbul</span><span class="tag">General MRO Aerospace</span></div>
+        <p class="verdict">Turkish, in Istanbul, and already selling technical services across EMEA to operators who buy the way your clients buy.</p>
+        <div class="proof"><span class="plbl">Proof</span><b>Regional VP of sales, EMEA at General MRO Aerospace, based in Istanbul</b> — leads commercial growth, <b>sells to airlines and MRO operators</b> on exchange and outright models, runs the inventory-solutions team, and drives CRM/IT changes that make customer handling repeatable.</div>
+      </div>
+      <div class="card">
+        <h3>Turkish commercial manager · Europe &amp; MEA</h3>
+        <div class="tags"><span class="tag">🇹🇷 Türkiye</span><span class="tag">MANN+HUMMEL</span><span class="tag">Versapak</span></div>
+        <p class="verdict">Turkish, sells into Europe and MEA, and started inside logistics — so the freight conversation needs no translation.</p>
+        <div class="proof"><span class="plbl">Proof</span><b>Sales channel development manager at MANN+HUMMEL Turkey</b>, after starting as a logistics coordinator in Istanbul. Then <b>key account manager EU at Versapak</b>, then <b>MD at FILTORQ-EUROPE, Germany</b>. <span class="dim">Self-reported:</span> 25 years across Europe, Turkey and MEA, brand launches and 3PL integrations.</div>
+      </div>
+      <div class="card">
+        <h3>Business development · supply-chain services</h3>
+        <div class="tags"><span class="tag">OMP</span><span class="tag">N-SIDE</span></div>
+        <p class="verdict">Sells consulting projects in supply chain to the same operations directors you want in the room.</p>
+        <div class="proof"><span class="plbl">Proof</span>At <b>OMP, a supply-chain planning company in Antwerp</b>, runs <b>global BD from first opportunity to closed deal</b>. At <b>N-SIDE led supply-chain optimisation projects for pharma worth €3M+/yr</b>, <b>100% retention and renewal</b>, client savings up to $10M.</div>
+      </div>
+    </div>
+    <div class="footline"><div class="bar"></div><div>Two are Turkish, one sells freight services with the numbers attached, <span class="accent-gold">one sells supply-chain consulting.</span></div></div>
+  </section>
+
+  <!-- 5c PRIORITY 4 -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="kicker">Stream 4 · <span class="dim">investors for the round</span></div>
+      <h2 class="display wide">Investor-side people in the network, <span class="accent-gold">opened to you directly</span></h2>
+      <p class="lead">These are people who decide on cheques — not intermediaries who charge to introduce you. <strong>Three of them:</strong></p>
+    </div>
+    <div class="cards three">
+      <div class="card">
+        <h3>Managing partner of a venture fund</h3>
+        <div class="tags"><span class="tag">Quatromine</span><span class="tag">Modulais</span></div>
+        <p class="verdict">A fund partner who backs companies that need operational work — which is the business you're actually in.</p>
+        <div class="proof"><span class="plbl">Proof</span><b>Managing partner for capital strategy &amp; fund management at Quatromine, a venture fund in Zug</b> — backs early-stage and underperforming European tech, hands-on with commercialisation and exits. Also runs Modulais, an AI automation agency, so reads operations as closely as capital.</div>
+      </div>
+      <div class="card">
+        <h3>Venture partner &amp; investor relations · Asia &amp; Europe</h3>
+        <div class="tags"><span class="tag">VU Venture Partners</span><span class="tag">MetaTokyo</span></div>
+        <p class="verdict">Opens the Asian investor side — which matters if your corridors run east as well as into the Gulf.</p>
+        <div class="proof"><span class="plbl">Proof</span><b>Venture partner at VU Venture Partners, Hong Kong</b>; board member at MetaTokyo Studio. As <b>head of IR at Spiral Bio Plus</b> built the investor side of a pre-launch venture. <span class="dim">Self-reported:</span> 20 years building, backing and advising ventures across Asia, Africa and Europe.</div>
+      </div>
+      <div class="card">
+        <h3>Fintech fund partner, now a CFO</h3>
+        <div class="tags"><span class="tag">Augmentum Fintech</span><span class="tag">Moss</span></div>
+        <p class="verdict">A European fund partner who has also run finance inside a company — so diligence stays practical.</p>
+        <div class="proof"><span class="plbl">Proof</span><b>Partner at Augmentum Fintech for six years</b>, a listed UK fund investing in private fintech across the UK and Europe. After the fund, became <b>CFO at Moss, a B2B payment-workflow platform</b>.</div>
+      </div>
+    </div>
+    <div class="footline"><div class="bar"></div><div>Send us the deck and the size of the raise — <span class="accent-gold">and we narrow this to investors whose cheque matches your projects.</span></div></div>
+  </section>
+
+  <!-- 5b ABOUT US / STATS -->
+  <section class="slide center">
+    <h2 class="display">And this is <span class="accent-green">&lt;0.01%</span> of us</h2>
+    <div class="stats">
+      <div class="stat"><div class="sv">14</div><div class="sl">matches you saw today</div></div>
+      <div class="stat"><div class="sv">50</div><div class="sl">profiles we hand-reviewed for this meeting</div></div>
+      <div class="stat feat"><div class="sv">700,000+</div><div class="sl">vetted experts in our network</div></div>
+    </div>
+    <p class="stats-note">These are just the first matches — <span class="accent-green">whatever role you open next, the right person is already inside.</span></p>
+  </section>
+
+  <!-- 6 COMPARISON -->
+  <section class="slide">
+    <div class="slide-head">
+      <h2 class="display">Your <span class="accent-green">options</span></h2>
+    </div>
+    <div class="cmp-grid">
+      <div class="hd"></div>
+      <div class="hd ic">Intch<small>Networking + AI + part/full-time</small></div>
+      <div class="hd">Traditional agencies<small>Headhunters, retained search</small></div>
+      <div class="hd">Job boards<small>LinkedIn, Indeed</small></div>
+      <div class="hd">AI-recruiting<small>Moonhub, Eightfold</small></div>
+
+      <div class="rl">Pricing</div>
+      <div class="ic">Flat fee — $499 / role or $100 / mo</div>
+      <div>10–20% of salary or retainer</div>
+      <div>Subscription or pay per post</div>
+      <div>Subscription + % / enterprise</div>
+
+      <div class="rl">Cost</div>
+      <div class="ic">A fraction of a hire</div>
+      <div>High, grows with salary</div>
+      <div>Cheap, but costs your time</div>
+      <div>Expensive, often ~$100K/yr</div>
+
+      <div class="rl">Speed</div>
+      <div class="ic">Days — placed in under 3 weeks</div>
+      <div>Weeks to months</div>
+      <div>Depends on who replies</div>
+      <div>Fast, but long setup</div>
+
+      <div class="rl">Who does the work</div>
+      <div class="ic">We source &amp; pre-screen for you</div>
+      <div>A recruiter middleman</div>
+      <div>You do all of it</div>
+      <div>A tool — you still recruit</div>
+
+      <div class="rl">Vetting</div>
+      <div class="ic">Peer reviews + references</div>
+      <div>Varies by firm</div>
+      <div>None — raw applications</div>
+      <div>Algorithm scoring</div>
+
+      <div class="rl">Talent reach</div>
+      <div class="ic">700K+ global, every function</div>
+      <div>Narrow, niche network</div>
+      <div>Huge but unfiltered</div>
+      <div>Big database, enterprise-focused</div>
+    </div>
+    <div class="footline cmp-note"><div class="bar"></div><div>Any option can fill a seat. <span class="accent-green">Only Intch reads your business first and hands you proven people — for a flat fee.</span></div></div>
+  </section>
+
+  <!-- 7 AGENCY COST (WOW) -->
+  <section class="slide center">
+    <div class="slide-head">
+      <div class="kicker gold">The real cost · <span class="dim">traditional agencies</span></div>
+    </div>
+    <div class="wow-grid">
+      <div>
+        <div class="bignum-wrap">
+          <div class="bignum" id="bignum">—</div>
+          <div class="bignum-lbl">is what a traditional agency could bill you at 10–20% of salary, across your roles.</div>
+        </div>
+        <div class="teaser">Intch charges one flat fee — no matter the salary. <span class="accent-green">Here's what that changes →</span></div>
+      </div>
+      <div class="wow-calc">
+        <div class="cap">Traditional agency cost</div>
+        <div class="calc-grid">
+          <div class="field full">
+            <label>Role level</label>
+            <div class="seg" id="seg-level">
+              <button data-v="entry">Entry</button>
+              <button class="on" data-v="senior">Senior</button>
+              <button data-v="manager">Manager</button>
+            </div>
+          </div>
+          <div class="field full">
+            <label>Currency</label>
+            <div class="seg" id="seg-cur">
+              <button class="on" data-v="USD">USD</button>
+              <button data-v="EUR">EUR</button>
+              <button data-v="GBP">GBP</button>
+              <button data-v="SAR">SAR</button>
+              <button data-v="AED">AED</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Monthly salary</label>
+            <input id="salary" type="number" value="4000" min="0">
+          </div>
+          <div class="field">
+            <label>Number of roles</label>
+            <input id="hires" type="number" value="3" min="1">
+          </div>
+        </div>
+        <div class="results">
+          <div class="row"><div class="k">Agency fee per role<small>10–20% of annual salary</small></div><div class="v" id="agencyPerRole">—</div></div>
+          <div class="row"><div class="k" id="rolesLbl">× 3 roles</div><div class="v" id="agencyTotal">—</div></div>
+          <div class="disc">Estimates for comparison only. Salary-based fees rise with pay; a flat fee never does. Currency conversion approximate.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 OFFER (INTCH) -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="kicker">The offer · <span class="dim">two ways to work with us</span></div>
+      <h2 class="display">Two ways in — both a <span class="accent-green">fraction of an agency</span></h2>
+    </div>
+    <div class="pricing">
+      <div class="pcard">
+        <div class="pt">Self-service</div>
+        <div class="pp"><span class="a">$100</span><span class="u">/ month</span></div>
+        <div class="pd">Your HR, powered by Intch. For teams that already have a recruiter.</div>
+        <ul class="inc-list">
+          <li><span class="ck">✓</span><span>Platform access for your HR team</span></li>
+          <li><span class="ck">✓</span><span>Unlimited job posts</span></li>
+          <li><span class="ck">✓</span><span>Smart search across 700K+ candidates</span></li>
+          <li><span class="ck">✓</span><span>AI-matching of relevant candidates</span></li>
+          <li><span class="ck">✓</span><span>Verified candidate reviews</span></li>
+        </ul>
+        <div class="pbtn ghost" id="btnSelf">Hand the tool to your HR</div>
+      </div>
+      <div class="pcard feat">
+        <div class="pbadge">Recommended · done-for-you</div>
+        <div class="pt">Premium engagement</div>
+        <div class="pp"><span class="a">$499</span><span class="u">/ per role</span></div>
+        <div class="pd">We find the growth gaps and fill them with proven people. A full year of Intch — already inside.</div>
+        <ul class="inc-list">
+          <li><span class="ck">✓</span><span>We read your business and map revenue-driving roles</span></li>
+          <li><span class="ck">✓</span><span>We source and pre-screen candidates for you</span></li>
+          <li><span class="ck">✓</span><span>You meet only verified specialists</span></li>
+          <li><span class="ck">✓</span><span>Every candidate has done your exact task before</span></li>
+          <li class="gift"><span class="ck">★</span><span>A full year of Intch for your HR team — included</span></li>
+        </ul>
+        <div class="pbtn solid" id="btnPremium">Start with a business review</div>
+      </div>
+    </div>
+    <div class="footline"><div class="bar"></div><div>For context: an agency bills 10–20% of annual salary per hire. <span class="accent-green">Intch is a flat fee.</span></div></div>
+  </section>
+
+  <!-- 9 NEXT STEPS -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="kicker">Next steps · <span class="dim">how we start this week</span></div>
+      <h2 class="display">From this call to your <span class="accent-green">first proven hire</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="timeline">
+      <div class="step"><div class="sn">1</div><div class="when">Today</div><div class="st">You pick who to pre-screen</div><div class="sd">Mark the candidates that fit across your three priorities — right here on this call.</div></div>
+      <div class="step"><div class="sn">2</div><div class="when">Days 1–5</div><div class="st">We verify &amp; pre-screen</div><div class="sd">We reference-check and interview your picks, so you only spend time on proven people.</div></div>
+      <div class="step"><div class="sn">3</div><div class="when">Week 2</div><div class="st">Final shortlist + intros</div><div class="sd">You meet the verified specialists and choose who to bring on for each role.</div></div>
+      <div class="step"><div class="sn">4</div><div class="when">Ongoing</div><div class="st">You hire — platform stays</div><div class="sd">Your HR keeps Intch for a full year, so every future search is on you and free.</div></div>
+    </div>
+    <div class="cta">Approve the shortlist and start pre-screening <span class="arw">→</span></div>
+    <div class="footline"><div class="bar"></div><div>Four streams, fourteen matched people, <span class="accent-green">one fixed fee — ready when you are.</span></div></div>
+  </section>
+
+  <!-- 10 SELF-SERVICE STEPS -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="kicker">Self-service · <span class="dim">how we start</span></div>
+      <h2 class="display">Your team, up and running <span class="accent-green">this week</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="timeline t3">
+      <div class="step"><div class="sn">1</div><div class="when">Today</div><div class="st">Activate Intch</div><div class="sd">Pay for Intch and send me the email of the team member who should get access.</div></div>
+      <div class="step"><div class="sn">2</div><div class="when">This week</div><div class="st">We share access</div><div class="sd">We set up your teammate on the platform, with the full 700K+ candidate base.</div></div>
+      <div class="step"><div class="sn">3</div><div class="when">From day one</div><div class="st">Start searching</div><div class="sd">Post roles and run smart search whenever you need to hire — unlimited.</div></div>
+    </div>
+    <div class="cta">Activate Intch and share access <span class="arw">→</span></div>
+    <div class="footline"><div class="bar"></div><div>One tool for your whole team — <span class="accent-green">unlimited searches, flat monthly fee.</span></div></div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev" aria-label="Previous">‹</button>
+  <div class="count"><span id="cur">1</span> / <span id="total">9</span></div>
+  <button id="next" aria-label="Next">›</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const dotsWrap=document.getElementById('dots');
+let i=0;
+slides.forEach((_,n)=>{const d=document.createElement('span');if(n===0)d.className='on';d.onclick=()=>go(n);dotsWrap.appendChild(d);});
+const dots=[...dotsWrap.children];
+document.getElementById('total').textContent=slides.length;
+function go(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+  document.getElementById('cur').textContent=i+1;
+  document.getElementById('prev').disabled=i===0;
+  document.getElementById('next').disabled=i===slides.length-1;
+  document.querySelector('.brandmark').style.display=(i<=1)?'block':'none';
+  slides[i].scrollTop=0;
+}
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('btnPremium').onclick=()=>go(10);
+document.getElementById('btnSelf').onclick=()=>go(11);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(i+1);}
+  if(e.key==='ArrowLeft'){go(i-1);}
+});
+go(0);
+
+const rates={USD:1,EUR:0.92,GBP:0.79,SAR:3.75,AED:3.67};
+const sym={USD:'$',EUR:'€',GBP:'£',SAR:'﷼',AED:'AED '};
+let cur='USD';
+function bindSeg(id,cb){
+  const wrap=document.getElementById(id);
+  wrap.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    [...wrap.children].forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');cb(b.dataset.v);calc();
+  });
+}
+bindSeg('seg-level',()=>{});
+bindSeg('seg-cur',v=>cur=v);
+document.getElementById('salary').addEventListener('input',calc);
+document.getElementById('hires').addEventListener('input',calc);
+function fmt(n){return sym[cur]+Math.round(n).toLocaleString('en-US');}
+function calc(){
+  const monthly=Math.max(0,+document.getElementById('salary').value||0);
+  const hires=Math.max(1,Math.floor(+document.getElementById('hires').value||1));
+  const annual=monthly*12;
+  const perLow=annual*0.10, perHigh=annual*0.20;
+  const totLow=perLow*hires, totHigh=perHigh*hires;
+  document.getElementById('bignum').textContent='up to '+fmt(totHigh);
+  document.getElementById('agencyPerRole').textContent=fmt(perLow)+' – '+fmt(perHigh);
+  document.getElementById('agencyTotal').textContent=fmt(totLow)+' – '+fmt(totHigh);
+  document.getElementById('rolesLbl').textContent='× '+hires+(hires===1?' role':' roles');
+}
+calc();
+</script>
+</body>
+</html>
